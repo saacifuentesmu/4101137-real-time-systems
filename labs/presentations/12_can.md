@@ -175,7 +175,8 @@ wins". Speed plays no part: every node clocks the same bit at the same instant.
 listens at the same time. A node that sends a recessive 1 but reads a dominant 0
 knows someone more important is talking and stops; the winner never notices. No
 collision, no lost time: the bus is a fixed-priority scheduler, and the ID is the
-priority. Losers retry after the frame.
+priority. Losers retry after the frame. The explorable (../explorables/can_bus.html)
+steps the same three frames bit by bit, or the five game cards.
 -->
 
 ---
@@ -420,11 +421,12 @@ troubleshooting table has the rest. Bring its wiring table up on the screen.
 | e-stop frame's response on the bus | node GPIO → end of frame on the CTX pin (analyzer, CAN decoder) |
 | The Hub path: frame in → pump GPIO | the analyzer, at checkpoint 2 |
 
-The CAN link (SOP-12) and ADR-P5 with the bus RTA are part of checkpoint 1.
+Checkpoint 1 adds the CAN link (SOP-12) and ADR-P5; check its RTA in the [explorable](../explorables/can_bus.html).
 
 <!--
 31:00–34:00. Predictions are written before anyone touches a wire. The bus RTA
-in ADR-P5 is this talk's two formulas applied to their own frame plan.
+in ADR-P5 is this talk's two formulas applied to their own frame plan; the
+explorable checks it and shows the worked sum.
 -->
 
 ---
@@ -435,6 +437,7 @@ in ADR-P5 is this talk's two formulas applied to their own frame plan.
 - ISO 11898-1 (CAN); SAE J1939-21 (trucks); ISO 11783 (ISOBUS) for where it runs on a farm
 - Linux kernel docs: *SocketCAN*; Zephyr docs: *Controller Area Network (CAN)*
 - [SOP-12](../sops/sop12_can.md): wiring, the Pi's overlay, the node's overlay
+- [CAN bus explorer](../explorables/can_bus.html): arbitration bit by bit; a frame plan's bus load, response bounds and timeline
 
 <!--
 34:00–40:00. Questions, then the checkpoint.
