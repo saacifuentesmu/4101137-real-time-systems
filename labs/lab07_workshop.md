@@ -6,9 +6,9 @@
 
 **From:** Eng. Samuel Cifuentes — *"Formal design review. Each pair presents the
 complete analysis of their node: task set, utilization, RTA with blocking, and the
-evidence backing it. It's the same exercise you'll do your whole career under
-another name: design review. The quiz is individual — I need to know that **both**
-of you know."*
+evidence that supports it. You will do this exercise your whole career. Its name
+is design review. The quiz is individual: I need to know that **both** of you
+know."*
 
 ## Session format (3 h)
 
@@ -22,30 +22,30 @@ of you know."*
 
 1. **Task set** (§1): the node's tasks with your product's sensor and actuator, measured `C_i` and their instrument.
 2. **Utilization** (§4): U, applicable test (RM/hyperbolic/EDF), and verdict.
-3. **RTA** (§4): script, per-task output, `R_i ≤ D_i` — including the mutex's `B_i`.
-4. **Evidence** (§3): every `REQ` in §1 reaches a capture or trace in two hops
+3. **RTA** (§4): script, per-task output, `R_i ≤ D_i`, including the mutex's `B_i`.
+4. **Evidence** (§3): every `REQ` in §1 leads to a capture or trace in two steps
    (requirement → task → measurement).
-5. **Surprise question**: Samuel changes a parameter (a period, a `C_i`) live —
-   the pair re-runs the script and re-reads the verdict in minutes, not days.
+5. **Surprise question**: Samuel changes a parameter live (a period, a `C_i`).
+   The pair runs the script again and reads the new verdict in minutes, not days.
 
-> **The industry name**: the requirement → task → analysis → evidence chain you're
-> about to defend is called an **RTM** (*Requirements Traceability Matrix*). You've
-> been maintaining one since week 2; today it just gets its résumé name.
+> **The industry name**: the chain requirement → task → analysis → evidence that
+> you are about to defend is called an **RTM** (*Requirements Traceability Matrix*).
+> You have maintained one since week 2. Today it gets its résumé name.
 
 ## Stage 2 — the design review gate
 
 Today's defense is also the project's design review ([PROCESS.md](../PROCESS.md)).
 The rubric below grades the workshop as a lab. The gate result (pass, pass with
 actions, or not yet) and the stage-2 grade come from RET v1 of your product. One
-member, picked at random, answers for five minutes without AI. After the review
-the client changes one requirement: answer with the impact on time, cost and
-risk before you change any code.
+member, picked at random, answers for five minutes without AI. After the review,
+the client changes one requirement. Give the impact on time, cost and risk
+before you change any code.
 
 ## Deliverables
 
 - Individual quiz (in class).
 - **RET frozen as v1** (tag `stage-2` in the team repo) with §1–§4 complete, the test plan in §1 and the parts in §7.
-- The Problem Set solved (handed in at the start).
+- The Problem Set solved (submitted at the start).
 
 ## Rubric (100 workshop pts)
 

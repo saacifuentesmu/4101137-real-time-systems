@@ -7,9 +7,9 @@
 
 **From:** Eng. Samuel Cifuentes — *"Your node works and you can prove it. Now the
 product grows: one more computer, one more core or one more bus, and a deadline
-that crosses it. You've already measured everything you need to design it — today
-nobody codes: today you **decide**, in writing. A mixed-criticality system is
-designed before typing, or debugged forever."* — Tracks and extensions in
+that crosses it. You have already measured everything you need to design it. Today
+nobody codes: today you **decide**, in writing. Design a mixed-criticality system
+before coding, or debug it forever."* — Tracks and extensions in
 [PROJECTS.md](../PROJECTS.md); gates in [PROCESS.md](../PROCESS.md).
 
 The examples below are track A with the Linux hub and CAN
@@ -49,14 +49,14 @@ One per team; two for teams of four or more.
 - **Evidence:** both targets written in the RET, with their load condition.
 
 ### Task C — The spec for the agent
-- Nobody on the team types the soft part of your product (an operator screen, a
-  host dashboard or a log parser; never the hard loop): an AI agent builds it from
-  your spec. Write it as `spec/soft.md` in the team repo:
-  1. Its `REQ` IDs in EARS, each with its type (F/S) and a number a test can fail.
-  2. The budget it lives in: the policy and CPUs it may use (the hard loop's core is not one of them, ADR-P3).
-  3. The interfaces it may touch (the ADR-P5 messages, the loop's status) and the ones it may not.
+- Nobody on the team writes the soft part of your product (an operator screen, a
+  host dashboard or a log parser; never the hard loop). An AI agent builds it from
+  your spec. Write the spec as `spec/soft.md` in the team repo:
+  1. Its `REQ` IDs in EARS, each with its type (F/S) and a number that a test can fail.
+  2. Its budget: the policy and CPUs it may use (the hard loop's core is not one of them, ADR-P3).
+  3. The interfaces it may use (the ADR-P5 messages, the loop's status) and the ones it may not.
   4. For each requirement, the measurement that decides it.
-- Any agent is fine; declare the tool and keep the session log (RET §6).
+- Any agent is fine. Declare the tool and keep the session log (RET §6).
 - **Evidence:** the spec in the repo, defended with the ADRs.
 
 ## The three milestones
@@ -67,16 +67,16 @@ One per team; two for teams of four or more.
 | 13 | **Stage 4 — end to end** | The agent-built part integrated and measured against `spec/soft.md` under real interference; the end-to-end path measured hop by hop against its deadline; **the watchdog bites live** (the loop is killed and the actuator goes to its safe state on its own) |
 | 14 | **Demo day** | Live demo + **final RET**, with parts, cost and power (§7) + postmortem |
 
-Each milestone is a gate: a tagged release, one member picked at random answers
-without AI, and the result is pass, pass with actions, or not yet
+Each milestone is a gate: a tagged release, and one member picked at random answers
+without AI. The result is pass, pass with actions, or not yet
 ([PROCESS.md](../PROCESS.md)).
 
 ## Project rubric, weeks 11–14 (45 % of the course)
 
-Stages 0–2 (weeks 3, 4 and 7) carry the other 25 %.
+Stages 0–2 (weeks 3, 4 and 7) are worth the other 25 %.
 
 | | % |
 |---|---|
 | **Stage 3** — the kickoff ADRs and the agent spec defended, citing evidence, not opinion (4) · the extension's hard target met and measured with a declared protocol (6) | 10 |
 | **Stage 4** — agent-built part measured against its spec (3) · end-to-end budget measured hop by hop (4) · fail-safe demonstrated (3) | 10 |
-| **Demo day** — stable live demo (8) · final RET: task set, analysis and evidence coherent end to end (12) · cost, power and what it would take to ship (2) · honest postmortem: what fell short and why, and where the agent departed from the spec and which measurement caught it (3) | 25 |
+| **Demo day** — stable live demo (8) · final RET: task set, analysis and evidence coherent end to end (12) · cost, power and what is needed to release it (2) · honest postmortem: what did not meet its target and why, where the agent did not follow the spec, and which measurement detected it (3) | 25 |
