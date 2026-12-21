@@ -222,6 +222,19 @@ gives a text dump on any version. The metadata gap is upstream commit a672a717ca
 
 ---
 
+<!-- _class: lead -->
+
+## Work block 1 · 40 minutes
+
+Lab Task A: enable tracing and capture.
+
+<!--
+13:00–13:00. Three-block pilot: stop the talk here for 40 minutes of work, then go on
+with the next slide. In a single 40-minute talk, skip this slide.
+-->
+
+---
+
 <!-- _class: s4 -->
 <!-- _header: 4 · Reading -->
 
@@ -258,6 +271,19 @@ on the S3 (2026-10-21): 2 at 7 µs after the tick, 4 at 15–20 µs, 5 at 23 µs
 it with sampling, which is the thread that blocks on tick_q. 3 confuses ISR entry
 with a thread state: the ISR is long gone by event 5. 4: the node runs on PROCPU
 only until week 8.
+-->
+
+---
+
+<!-- _class: lead -->
+
+## Work block 2 · 40 minutes
+
+Lab Task B: the story of one preemption.
+
+<!--
+17:30–17:30. Three-block pilot: stop the talk here for 40 minutes of work, then go on
+with the next slide. In a single 40-minute talk, skip this slide.
 -->
 
 ---

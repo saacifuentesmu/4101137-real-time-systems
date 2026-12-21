@@ -364,8 +364,8 @@ Steps 1–2 bring both cores up and split the node. Each step's check passes bef
 <!--
 35:00–38:00. Predictions on paper before the boards come out. Then run each
 step on the projector first (SOP-08), then the pairs. ADR-003 must cite the cost:
-two images, no console on APPCPU, the hop, the IRAM it occupies. Checkpoint 1
-runs this node with CAN on PROCPU.
+two images, no console on APPCPU, the hop, the IRAM it occupies. Stage 3
+runs this node, with the CAN link on PROCPU for teams that take CAN.
 -->
 
 ---

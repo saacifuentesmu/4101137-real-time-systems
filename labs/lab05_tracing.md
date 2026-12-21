@@ -16,6 +16,8 @@ the judge of the *story* (who and why). They're used together.
 | **Samuel** | Can I see a preemption, not infer it? | Trace with the exact instant of the switch |
 | **Edwin** | In the field, how do I diagnose without an analyzer? | Tracing travels inside the firmware |
 
+**On your project:** trace your own node. The preemption to catch is your control thread cut while your actuator moves.
+
 ## What you'll measure
 
 Hand in the prediction column before the lab.

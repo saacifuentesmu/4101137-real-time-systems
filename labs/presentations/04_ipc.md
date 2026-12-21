@@ -100,6 +100,19 @@ below it, which is row 4. 1 never was the problem.
 
 ---
 
+<!-- _class: lead -->
+
+## Work block 1 · 40 minutes
+
+Lab Task A: the migration, thread by thread.
+
+<!--
+13:00–13:00. Three-block pilot: stop the talk here for 40 minutes of work, then go on
+with the next slide. In a single 40-minute talk, skip this slide.
+-->
+
+---
+
 <!-- _class: s2 figure -->
 <!-- _header: 2 · Deferral -->
 
@@ -130,6 +143,19 @@ priority 5 with k_work_queue_start. Durations are illustrative.
 <!--
 19:00–21:00. Answer: 2. "Background" is the misconception: cooperative means
 nobody preempts it. 3 is what flow_wq at priority 5 costs.
+-->
+
+---
+
+<!-- _class: lead -->
+
+## Work block 2 · 40 minutes
+
+Finish Task A. Start Task B, the A/B.
+
+<!--
+21:00–21:00. Three-block pilot: stop the talk here for 40 minutes of work, then go on
+with the next slide. In a single 40-minute talk, skip this slide.
 -->
 
 ---

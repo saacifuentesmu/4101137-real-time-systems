@@ -144,6 +144,10 @@ static int plant_mv(void)
 	return mv;
 }
 
+/* The plant seam: read_pressure_mv() and write_valve() are the only code that
+ * knows the sensor and the actuator. On your project, replace their bodies with
+ * your own parts (PROJECTS.md). The tasks stay as they are.
+ */
 static int read_pressure_mv(void)
 {
 #if HAS_ADC
@@ -154,6 +158,17 @@ static int read_pressure_mv(void)
 	}
 #endif
 	return plant_mv();
+}
+
+/* Called at 1 kHz with the command, 0-100: software PWM on the valve. */
+static void write_valve(int duty)
+{
+	static int pwm_phase;
+
+	pwm_phase = (pwm_phase + 1) % PWM_STEPS;
+	if (valve_led.port) {
+		gpio_pin_set_dt(&valve_led, pwm_phase < (duty * PWM_STEPS) / 100);
+	}
 }
 
 static int read_joystick_mv(void)
@@ -238,7 +253,6 @@ static void joystick_update(void)
 
 static void task_sampling(void)
 {
-	static int pwm_phase;
 	static int joy_div;
 
 	instr_set(&instr_samp, 1);
@@ -256,12 +270,7 @@ static void task_sampling(void)
 		joystick_update();
 	}
 
-	/* software PWM on the valve */
-	pwm_phase = (pwm_phase + 1) % PWM_STEPS;
-	if (valve_led.port) {
-		gpio_pin_set_dt(&valve_led,
-				pwm_phase < (duty_pct * PWM_STEPS) / 100);
-	}
+	write_valve(duty_pct);
 
 	instr_set(&instr_samp, 0);
 }

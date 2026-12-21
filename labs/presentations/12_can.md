@@ -24,7 +24,8 @@ A node trips its e-stop. How long does the pump keep pushing water?
 0:00–1:00. Edwin's question, from the scenario: the Hub must stop the pump within
 20 ms of a node's e-stop. Until now every deadline lived on one CPU. This one
 crosses the node's two cores, a wire and the Hub, and each hop has its own
-scheduler.
+scheduler. This is track A with the CAN and Linux hub extensions, the worked
+example. Every extension has the same shape: one deadline that crosses a link.
 -->
 
 ---
@@ -55,7 +56,7 @@ wire: the surprise later is that the Linux side owns almost all of the budget.
 2. **Arbitration**: fixed priorities, on a wire
 3. **Bus RTA**: frame time and worst-case response
 4. **End to end**: one budget, four schedulers
-5. **Lab**: checkpoint 1
+5. **Lab**: stage 3
 
 Goal: give the e-stop frame a response time, and find where the rest of 20 ms goes.
 
@@ -326,7 +327,7 @@ one.
 <!--
 24:30–25:30. Back to the guess from slide 2: compare with the board. The bus is
 the part we can prove, and it is tiny. The 18.6 ms of white space is Linux: the
-IRQ thread, the interlock, the GPIO. That is where checkpoint 2 measures, and
+IRQ thread, the interlock, the GPIO. That is where stage 4 measures, and
 where the next question lives.
 -->
 
@@ -383,6 +384,25 @@ ps -eLo pid,rtprio,comm shows it. Week 10's recipe has the rest.
 
 ---
 
+<!-- _class: s4 -->
+<!-- _header: 4 · End to end -->
+
+## Not on CAN? The same budget, another link
+
+| Extension | The link | Its worst wait |
+|---|---|---|
+| **Linux hub, UART** | one sender, one byte stream | the message in progress, then the reader thread |
+| **Second node, CAN** | arbitration by ID | one longest frame, plus higher-priority IDs |
+| **Two cores** | the inter-core hop | the receiving core's ISR and thread |
+
+<!--
+29:00–31:00. Every team splits one end-to-end deadline into hops, names who
+schedules each hop, and gives each hop a priority that matches the deadline.
+Teams without CAN write this table for their own link in ADR-P5.
+-->
+
+---
+
 <!-- _class: takeaway -->
 
 ## The one thing to remember
@@ -390,7 +410,7 @@ ps -eLo pid,rtprio,comm shows it. Week 10's recipe has the rest.
 > An end-to-end deadline is only as urgent as its least urgent hop: the thread, the frame ID, the interrupt thread, the interlock. Give each a priority that matches the deadline.
 
 <!--
-29:00–29:30. Read it once, then point back at the chain slide's four badges.
+31:00–31:30. Read it once, then point back at the chain slide's four badges.
 -->
 
 ---
@@ -403,7 +423,7 @@ ps -eLo pid,rtprio,comm shows it. Week 10's recipe has the rest.
 ![h:500](img/can_bench.svg)
 
 <!--
-29:30–31:00. The three first-day failures, in the order to check them: the
+31:30–33:00. The three first-day failures, in the order to check them: the
 multimeter before any power, then candump, then the build flags. SOP-12's
 troubleshooting table has the rest. Bring its wiring table up on the screen.
 -->
@@ -413,18 +433,20 @@ troubleshooting table has the rest. Bring its wiring table up on the screen.
 <!-- _class: s5 -->
 <!-- _header: 5 · Lab -->
 
-## Checkpoint 1, and today's predictions
+## Stage 3, and today's predictions
 
 | Predict now | Then measure |
 |---|---|
 | Bus load with your frame plan | `canbusload` on the Hub |
 | e-stop frame's response on the bus | node GPIO → end of frame on the CTX pin (analyzer, CAN decoder) |
-| The Hub path: frame in → pump GPIO | the analyzer, at checkpoint 2 |
+| The Hub path: frame in → pump GPIO | the analyzer, at stage 4 |
 
-Checkpoint 1 adds the CAN link (SOP-12) and ADR-P5; check its RTA in the [explorable](../explorables/can_bus.html).
+Stage 3 adds the link (SOP-12 for CAN) and ADR-P5; check a CAN plan's RTA in the [explorable](../explorables/can_bus.html).
 
 <!--
-31:00–34:00. Predictions are written before anyone touches a wire. The bus RTA
+33:00–36:00. Predictions are written before anyone touches a wire. Teams on
+another link predict the same three numbers for it: its load, the hard message's
+response, and the path after it. The bus RTA
 in ADR-P5 is this talk's two formulas applied to their own frame plan; the
 explorable checks it and shows the worked sum.
 -->
@@ -440,5 +462,5 @@ explorable checks it and shows the worked sum.
 - [CAN bus explorer](../explorables/can_bus.html): arbitration bit by bit; a frame plan's bus load, response bounds and timeline
 
 <!--
-34:00–40:00. Questions, then the checkpoint.
+36:00–40:00. Questions, then stage 3.
 -->

@@ -23,7 +23,7 @@ One process at FIFO 95, a typo or an installer default, and the pump loop gets n
 <!--
 0:00–1:30. On the node we reviewed every task. The Hub runs a GUI toolkit and a
 network stack we didn't write, and it will render and take telemetry in bursts.
-Today the loop gets a contract, then armor. The lab's rig is checkpoint 2's rig.
+Today the loop gets a contract, then armor. The lab's rig is stage 4's rig.
 -->
 
 ---

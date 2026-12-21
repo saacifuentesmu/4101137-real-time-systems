@@ -21,6 +21,8 @@ kernel counterpart.
 | **Samuel** | Does the kernel improve the worst case, not just the average? | A/B with maxima, not averages |
 | **Gustavo** | What did we buy with the new complexity? | The blocking command no longer breaks anything — measured |
 
+**On your project:** **stage 1** is Task E: the A/B on your own plant, and your product's requirements.
+
 ## What you'll measure
 
 Hand in the prediction column before the lab.
@@ -112,6 +114,18 @@ Three rules the plan follows — know why before you type:
   `zephyr/debug/thread_analyzer.h`).
 - Run the node under load (flow pulses, HMI, a `calib`), then type `threads`.
 - **Evidence:** the output, and which thread is closest to its limit.
+
+### Task E — Your product (stage 1)
+
+- Put your sensor behind `read_pressure_mv()`, scaled to millivolts, and your
+  actuator behind `write_valve()`. The threads stay as they are.
+- Repeat Task B's A/B on your own plant, with the same protocol.
+- Write your product's requirements in RET §1: EARS sentences, each with its
+  priority and the test that will close it. One is your hard deadline, with what
+  happens if it is missed.
+- Add `AGENTS.md` to your repository ([template](../templates/AGENTS.md)).
+- **Evidence:** the A/B table on your plant + RET §1. It is graded as stage 1
+  ([PROCESS.md](../PROCESS.md)), not in this lab's rubric.
 
 ## What about FreeRTOS?
 

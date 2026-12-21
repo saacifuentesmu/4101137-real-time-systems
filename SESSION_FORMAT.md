@@ -16,5 +16,20 @@ What this course fixes on top of the standard:
 | House rule | *"Show me the trace"*: every timing claim cites a measurement and its instrument |
 | Deck accent | `#0d9488` |
 
+## Three-block pilot (weeks 3–5)
+
+Students asked for the talk and the work to run in parallel. In weeks 3, 4 and 5
+the session is three blocks, each a 10-minute talk and 40 minutes of work on the
+lab. The deck is the same, cut in three parts; each part ends on the task it
+opens. The class votes after week 5: keep the blocks for the rest of the semester,
+or go back to one 40-minute talk.
+
+## Language
+
+Material is in plain English: short sentences, no idioms. Terms are in the
+[glossary](GLOSSARY.md), English and Spanish, and each lab has a Spanish summary
+in [labs/resumen_es.md](labs/resumen_es.md). The RET may be written in Spanish or
+English.
+
 Templates: [lab](templates/lab.md) · [talk](templates/talk.md) ·
 [SOP](templates/sop.md) · [RET](templates/ret.md)

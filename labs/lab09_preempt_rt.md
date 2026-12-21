@@ -17,6 +17,8 @@ the Hub can hold hard duties."*
 | **Samuel** | What's the worst-case wake-up on this SBC? | `cyclictest` histogram, max under load |
 | **Gustavo** | Do we need an extra MCU in the Hub, or is RT Linux enough? | The histogram's tail answers |
 
+**On your project:** the Raspberry Pi is lent. Read today's histogram against your product's deadlines: could Linux hold your hard loop?
+
 ## What you'll measure
 
 Hand in the prediction column before the lab.

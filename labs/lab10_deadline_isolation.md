@@ -11,7 +11,7 @@ software we didn't write. I need the pump loop to have its CPU **guaranteed by
 contract**, no matter what runs next to it, and armored by **design** against a
 GUI rendering and telemetry arriving in bursts: contract, affinity, isolation, all
 together. Build me the interference rig and show me the loop unmoved. That rig is,
-literally, the project's checkpoint 2."*
+literally, stage 4 of the Linux hub extension."*
 
 The periodic task follows the book's ch. 12 almost to the letter (pthread + the
 ptask pattern).
@@ -21,6 +21,8 @@ ptask pattern).
 | **Samuel** | Does the loop keep its period even if a neighbor goes rogue? | Misses under FIFO vs. DEADLINE with a hog on the loop's core |
 | **Edward** | Can a compromised process starve the loop? | With DEADLINE, the contract forbids it: demonstrated |
 | **Edwin** | What exact configuration do I deploy in the field? | The recipe, in ADR-004, reproducible |
+
+**On your project:** today is the rehearsal of the Linux hub extension. Teams on another extension still fill the recipe: it is how you would host your product's supervisor.
 
 ## What you'll measure
 

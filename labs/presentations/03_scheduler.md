@@ -66,6 +66,19 @@ mean a misnamed file.
 
 ---
 
+<!-- _class: lead -->
+
+## Work block 1 · 40 minutes
+
+Lab Task A: the port. Start Task B.
+
+<!--
+8:00–8:00. Three-block pilot: stop the talk here for 40 minutes of work, then go on
+with the next slide. In a single 40-minute talk, skip this slide.
+-->
+
+---
+
 <!-- _class: s2 figure -->
 <!-- _header: 2 · The kernel -->
 
@@ -130,6 +143,19 @@ becomes the switch cost: bounded, and independent of what the other tasks do.
 19:00–21:00. Ask for the prediction out loud, then vote. Answer: 2. 3 describes a
 cooperative scheduler; 4 forgets that preemption doesn't need the console's
 consent. This afternoon's measurement settles it.
+-->
+
+---
+
+<!-- _class: lead -->
+
+## Work block 2 · 40 minutes
+
+Finish Task B. Task C, steps 1 to 3.
+
+<!--
+21:00–21:00. Three-block pilot: stop the talk here for 40 minutes of work, then go on
+with the next slide. In a single 40-minute talk, skip this slide.
 -->
 
 ---

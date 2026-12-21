@@ -18,6 +18,8 @@ each task): your instrument is the logic analyzer.
 | **Samuel** | Does the superloop meet the scenario's task set? | Per-task jitter table vs. its deadlines |
 | **Gustavo** | Why would we pay for a kernel's complexity? | The blocking command: the degradation, measured |
 
+**On your project:** the plant is simulated today. Hand in the one-page [proposal](../templates/proposal.md); next week your sensor and actuator take the simulated plant's place.
+
 ## What you'll measure
 
 Every pair measures the same board, so today's numbers are comparable across the

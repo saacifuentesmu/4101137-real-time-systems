@@ -4,7 +4,7 @@
 > - **Reading:** [READINGS.md](../READINGS.md), week 8
 > - **Module:** 4
 > - **Guided, not graded on its own:** what you build today is the node you take
->   into the project; checkpoint 1 runs it.
+>   into the project if you take the two-core extension; stage 3 runs it.
 
 **From:** Eng. Samuel Cifuentes — *"The S3 has two cores and we're using one. The
 project's node will run its hard loop alone on the second core, so today we build
@@ -17,6 +17,8 @@ right call, because some customer will demand it."*
 | **Samuel** | Does the second core improve the tail of the distribution? | Max jitter with and without a dedicated core |
 | **Gustavo** | Is the second core worth two images to maintain? | The tail numbers next to the cost, in ADR-003 |
 | **Edwin** | How long does an e-stop take to leave the node now? | The inter-core hop, measured |
+
+**On your project:** the loop you move to the second core is your product's hard loop. Teams that take the two-core extension keep today's work ([PROJECTS.md](../PROJECTS.md#the-core-and-the-extensions)).
 
 ## Session format (3 h)
 
@@ -86,11 +88,12 @@ case; compare **maxima**, not averages.
 
 ## What carries into the project
 
-- The split above **is** the project's node: checkpoint 1 runs it, with the CAN
-  link added on PROCPU ([SOP-12](sops/sop12_can.md)).
+- With the two-core extension, the split above **is** the project's node: stage 3
+  runs it. With the CAN extension too, the link is added on PROCPU
+  ([SOP-12](sops/sop12_can.md)).
 - The e-stop budget (RET §4) gains a hop: detection on APPCPU → IPM → PROCPU →
   CAN frame queued. Today's last row is its first measurement.
-- ADR-003 is drafted today and closed at checkpoint 1 with the project's numbers.
+- ADR-003 is drafted today and closed at stage 3 with the project's numbers.
 
 ## What about FreeRTOS?
 

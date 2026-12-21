@@ -16,6 +16,8 @@ platforms: the NUCLEO-L476RG from the prerequisite courses, and `native_sim`.
 |---|---|---|
 | **Samuel** | Can the team iterate fast? | Build→flash→monitor cycle < 1 min, demonstrated |
 
+**On your project:** pick your track this week and order the first parts: the ESP32-S3, your sensor and your actuator ([PROJECTS.md](../PROJECTS.md)). The one-page proposal is due next week.
+
 ## What you'll measure
 
 This week the timing under test is your own iteration loop. Hand in the prediction

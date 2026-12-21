@@ -21,6 +21,8 @@ source."*
 | **Daniela** | Can the node take two more sensors? | U and the applicable test, with a verdict |
 | **Edward** | Can a slow command delay the e-stop? | The inversion reproduced and closed; `calib` and the e-stop fixed at the source |
 
+**On your project:** Fig. 4.13 is the same for every team; the task set you analyze after it is your product's, with the measured `C` of your sensor read and actuator write.
+
 ## What you'll measure
 
 Hand in the prediction column before the lab.
@@ -101,13 +103,17 @@ Then fix both where the time goes:
 ## Homework, due at the workshop
 
 - **Does Daniela's load fit?** With the node's measured `C_i`, compute U and apply
-  Liu & Layland and the hyperbolic test. Add Daniela's two tasks (parameters given
-  in class) and repeat.
+  Liu & Layland and the hyperbolic test. Her two tasks are the two your product
+  adds to the node: write each one's period and its measured or budgeted `C` in
+  RET §1 first, then add them and repeat.
 - **RTA as a script.** Implement `R_i = C_i + B_i + Σ⌈R_i/T_h⌉·C_h` in Python
   (book Fig. 4.17, about 15 lines), fed with the measured `C_i` and Task B's B.
   Does it bound rows 3 and 5? Why does a 30 s capture land below it?
 - The workshop changes a parameter live and you re-run the script, so keep it in
   the repo, not in a notebook cell.
+- **Catch the agent.** Give an AI agent Task B's code and ask for the control
+  thread's worst-case response time. Check its answer against your measured `B`
+  and your script. Say in two sentences where it was wrong, or what it assumed.
 
 ## What about FreeRTOS?
 

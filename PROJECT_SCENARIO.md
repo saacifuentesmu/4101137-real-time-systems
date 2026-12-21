@@ -4,6 +4,12 @@
 
 **Audience**: Firmware Engineers — Control Systems team (students)
 
+> This is the full brief of **track A**, the irrigation node. It is also the
+> worked example behind the provided firmware and the lab memos. Teams on another
+> track read the memos as that example and answer them with their own product
+> ([PROJECTS.md](PROJECTS.md)). The Hub described here is track A with the Linux hub
+> and CAN extensions.
+
 ---
 
 ## 1. The Company
@@ -91,7 +97,7 @@ design answer to Edwin's question ("what if the Hub goes down with a valve open?
 | 1. Prototype and baseline | 1–5 | The node as a superloop and its jitter baseline; the same node on threads, A/B against it; the first traces |
 | 2. Guarantees | 6–7 | Schedulability analysis and RTA of the node's task set; priority inversion reproduced and fixed; the design review (week 7) |
 | 3. Two cores | 8 | The hard loop alone on the S3's second core, judged by its tail and built together into the project's node; FreeRTOS as the alternative a customer may demand |
-| 4. The Hub | 9–14 | RT Linux measured and isolated; the Hub designed, built and linked to the nodes over CAN; two checkpoints and demo day |
+| 4. The Hub | 9–14 | RT Linux measured and isolated; the Hub designed, built and linked to the nodes over CAN; stages 3 and 4 and demo day |
 
 ## 5. Documentation Standards
 

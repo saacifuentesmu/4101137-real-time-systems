@@ -1,6 +1,6 @@
 # SOP-12 — CAN between the Control node and the Hub
 
-- **Serves:** [lab11_kickoff.md](../lab11_kickoff.md) (checkpoints 1 and 2)
+- **Serves:** [lab11_kickoff.md](../lab11_kickoff.md) (stages 3 and 4, for the CAN extension)
 - **Hardware:** ESP32-S3 DevKitC + SN65HVD230 transceiver module; Raspberry Pi 4 +
   Waveshare RS485 CAN HAT (MCP2515 + 3.3 V transceiver); a twisted pair for
   CANH/CANL plus a ground wire.

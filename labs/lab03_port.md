@@ -16,6 +16,8 @@ first thread."*
 | **Samuel** | What did changing silicon cost? | Changed lines: count them in the diff |
 | **Gustavo** | Is the S3 "worse" for real time than the L476? | Same-code jitter comparison, two chips |
 
+**On your project:** **stage 0**, the kit check, is Task D.
+
 ## What you'll measure
 
 Hand in the prediction column before the lab.
@@ -161,6 +163,20 @@ not to skip.
   today's code gets away with it. Week 6 answers it properly.
 - **Evidence:** capture with `calib` active, sampling and control on the same
   screen + the filled column.
+
+### Task D — Kit check (stage 0)
+
+Your product's parts enter the node through two functions in `main.c`:
+`read_pressure_mv()` and `write_valve()`
+([PROJECTS.md](../PROJECTS.md#your-plant-in-the-provided-firmware)).
+
+- Wire your sensor and your actuator. The actuator takes its power from its own
+  supply, through its driver, never from a GPIO.
+- Smoke test: a raw value from your sensor moves on the console, and your
+  actuator moves on a command. The closed loop on your plant is next week.
+- **Evidence:** a photo of the bench, the console log and one analyzer capture of
+  the actuator signal. It is graded as stage 0 ([PROCESS.md](../PROCESS.md)), not
+  in this lab's rubric.
 
 ## What about FreeRTOS?
 

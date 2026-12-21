@@ -15,9 +15,9 @@ style: |
 
 # Mixed criticality and safety
 
-**Week 11** · the SoilSense Hub kickoff
+**Week 11** · the extension kickoff
 
-One box, three personalities: it controls the pumps, serves a human, and moves data.
+One product, three jobs: it controls an actuator, serves a person, and moves data.
 
 <!--
 0:00–2:00. A mixed-criticality system is designed before typing, or debugged
@@ -33,9 +33,9 @@ forever. Today nobody codes: today the team decides, in writing.
 1. **Mixed criticality**: what would force an MCU
 2. **Safety**: the safe state and the watchdog chain
 3. **The standards**: what IEC 61508 and DO-178C regulate
-4. **The project**: ADRs today, numbers at every checkpoint
+4. **The project**: ADRs today, numbers at every stage
 
-Goal: argue a Linux-vs-MCU partition with measured tails, and specify a watchdog that can't be fooled.
+Goal: argue a partition with measured tails, and specify a watchdog that can't be fooled.
 
 <!--
 2:00–3:00. Reading: Buttazzo ch. 11: §11.2, §11.3, §11.5.2.
@@ -46,12 +46,14 @@ Goal: argue a Linux-vs-MCU partition with measured tails, and specify a watchdog
 <!-- _class: s1 figure -->
 <!-- _header: 1 · Mixed criticality -->
 
-## The Hub: hard paths on an isolated core, the rest around them
+## Worked example, the Hub: hard paths on an isolated core, the rest around them
 
 ![h:440](img/mcs_hub.svg)
 
 <!--
-3:00–9:00. The defining risk: the low-criticality load hurting the
+3:00–9:00. This is track A with the Linux hub and CAN, the worked example. Each
+team names the same three things in its own product: the hard path, the soft
+load, and what keeps them apart. The defining risk: the low-criticality load hurting the
 high-criticality tail. The two red paths are hard: the pressure sensor through the
 interlock to the pump, and a node's e-stop through CAN to the pump stop (20 ms).
 The CAN interrupt thread sits outside the isolated core but on a hard path: next
@@ -63,16 +65,18 @@ week's talk is about exactly that.
 <!-- _class: s1 -->
 <!-- _header: 1 · Mixed criticality -->
 
-## ADR-P1: what stays in Linux, what would force an MCU
+## ADR-P1: what runs where, and what would force a change
 
 - Not taste: two numbers already in your RET
 - Week 8: an MCU loop's tail, **µs**
 - Weeks 9–10: RT Linux, isolated, **tens of µs**
 - Compare each against its requirement's deadline
+- A hub, a second node or a second core: the same comparison
 
 <!--
 9:00–12:00. Write the week-8 and week-10 tails next to each band's deadline on the
-board.
+board. Then ask one team per extension where its hard loop runs, and which number
+says so.
 -->
 
 ---
@@ -90,7 +94,9 @@ board.
 <!--
 12:00–14:00. Answer: 1. A deadline near the isolated Linux tail leaves no margin;
 that is the ADR's sensitivity. 2 is what isolation is for. 3 loads the bus, not
-the loop. 4 moves the mean, not necessarily the tail.
+the loop. 4 moves the mean, not necessarily the tail. Teams without the hub
+answer the same question for their own partition: which change would move the
+hard loop?
 -->
 
 ---
@@ -107,7 +113,7 @@ the loop. 4 moves the mean, not necessarily the tail.
 failing. The safe state is declared and reachable without software: the valve
 closes on a spring, not on hope. The loop kicks only after a healthy cycle; a
 hardware timer bites; the bite drives the safe state, then maybe reboots.
-Checkpoint 2 kills the loop live and the valve must close on its own.
+Stage 4 kills the loop live, and the actuator must reach its safe state on its own.
 Misconception to anticipate: "the watchdog is a debug convenience". It is the
 last control loop. Kicking it from a timer ISR, which keeps running while the
 application is dead, is the classic way to neuter it; Samuel looks for exactly
@@ -156,22 +162,41 @@ derive from it); DO-178C is avionics.
 <!-- _class: s4 -->
 <!-- _header: 4 · The project -->
 
+## Three extensions, one question
+
+| Extension | Hard target, stage 3 | Path, stage 4 |
+|---|---|---|
+| **Linux hub** | the hub's loop under load, misses = 0 | node → link → hub → actuator |
+| **Second node, CAN** | the frame plan's worst response | node 1 → frame → node 2 |
+| **Two cores** | the loop's tail, alone on its core | core → hop → actuator |
+
+<!--
+26:00–28:00. One extension per team, two for teams of four or more. The question
+is the same in every row: does one deadline still hold when it crosses a link?
+Each team says which row is its own and names its hard target as a number.
+-->
+
+---
+
+<!-- _class: s4 -->
+<!-- _header: 4 · The project -->
+
 ## How the project runs
 
 | Week | Milestone | Passes with… |
 |---|---|---|
-| 11 | Kickoff | ADR-P1–P4 defended; ADR-P5 (the bus) drafted; the agent's spec |
-| 12 | Checkpoint 1 | the hard loop under load, misses = 0; the AMP node and CAN link up; bus RTA |
-| 13 | Checkpoint 2 | the agent's GUI + routing vs. its spec; e2e budget measured; the watchdog bites |
+| 11 | Kickoff | ADR-P1–P4 defended; ADR-P5 (the link) drafted; the agent's spec |
+| 12 | Stage 3 | the extension meets its hard target under load; ADR-P5 closed |
+| 13 | Stage 4 | the agent-built part vs. its spec; e2e budget measured; the watchdog bites |
 | 14 | Demo day | live demo, final RET, honest postmortem |
 
 <!--
-26:00–30:00. Checkpoint targets are numbers with a load condition, not
+28:00–30:00. Stage targets are numbers with a load condition, not
 "progress". The kernel comparison retires undefeated: ADR-P1's MCU option can be
 Zephyr or FreeRTOS; the partitioning argument is kernel-agnostic.
-An agent builds the GUI and routing from the team's spec: week 10's "software we
-didn't write", made literal. The CBS reservation is what protects the loop from it,
-and the analyzer is what judges it.
+An agent builds the soft part of the product from the team's spec: week 10's
+"software we didn't write", made literal. Isolation is what protects the loop
+from it, and the analyzer is what judges it.
 -->
 
 ---
@@ -192,9 +217,9 @@ and the analyzer is what judges it.
 
 ## Today, instead of a lab
 
-- The architecture diagram: processes, policies, CPUs, the CAN link, the hard paths in red
+- The architecture diagram: processes, policies, CPUs, the link, the hard paths in red
 - ADR-P1–P4 drafted and defended before Samuel; ADR-P5 started
-- Both checkpoint targets in the RET, as numbers with their load condition
+- Both stage targets in the RET, as numbers with their load condition
 
 <!--
 31:00–35:00. Then the teams work; Samuel visits each one.

@@ -20,7 +20,7 @@ of you know."*
 
 ## The analysis to defend (RET up front)
 
-1. **Task set** (§1): the Control node's five tasks, measured `C_i` and their instrument.
+1. **Task set** (§1): the node's tasks with your product's sensor and actuator, measured `C_i` and their instrument.
 2. **Utilization** (§4): U, applicable test (RM/hyperbolic/EDF), and verdict.
 3. **RTA** (§4): script, per-task output, `R_i ≤ D_i` — including the mutex's `B_i`.
 4. **Evidence** (§3): every `REQ` in §1 reaches a capture or trace in two hops
@@ -32,10 +32,19 @@ of you know."*
 > about to defend is called an **RTM** (*Requirements Traceability Matrix*). You've
 > been maintaining one since week 2; today it just gets its résumé name.
 
+## Stage 2 — the design review gate
+
+Today's defense is also the project's design review ([PROCESS.md](../PROCESS.md)).
+The rubric below grades the workshop as a lab. The gate result (pass, pass with
+actions, or not yet) and the stage-2 grade come from RET v1 of your product. One
+member, picked at random, answers for five minutes without AI. After the review
+the client changes one requirement: answer with the impact on time, cost and
+risk before you change any code.
+
 ## Deliverables
 
 - Individual quiz (in class).
-- **RET frozen as v1** (tag `workshop` in the team repo) with §1–§4 complete.
+- **RET frozen as v1** (tag `stage-2` in the team repo) with §1–§4 complete, the test plan in §1 and the parts in §7.
 - The Problem Set solved (handed in at the start).
 
 ## Rubric (100 workshop pts)
